@@ -1,0 +1,110 @@
+/* ==========================================================
+   Composants de la page Accueil — valeurs issues de theme.json
+   ========================================================== */
+
+/* Hero vidéo : la vidéo couvre tout le bloc, sans liseré sur les bords */
+.eco-hero-video {
+	overflow: hidden;
+}
+
+.eco-hero-video .wp-block-cover__video-background {
+	transform: scale(1.01);
+}
+
+/* Hero vidéo : si l'utilisatrice a demandé de réduire les animations,
+   la vidéo est masquée (le voile et le texte restent) */
+@media (prefers-reduced-motion: reduce) {
+	.eco-hero-video .wp-block-cover__video-background {
+		display: none;
+	}
+}
+
+/* Bandeau défilant (catégories de jouets, façon Too Good To Go) */
+.eco-defilement {
+	position: relative;
+	z-index: 1;
+	overflow: hidden;
+	/* recouvre la fine ligne sombre laissée par le bas de la vidéo */
+	margin-top: calc(var(--wp--custom--bordure) * -1) !important;
+	padding-block: var(--wp--preset--spacing--s);
+}
+
+.eco-defilement p {
+	display: flex;
+	align-items: center;
+	width: max-content;
+	margin: 0;
+	white-space: nowrap;
+	font-family: var(--wp--preset--font-family--titres);
+	font-size: var(--wp--preset--font-size--grande);
+	font-weight: 900;
+	line-height: 1.1;
+	letter-spacing: var(--wp--custom--espacement-lettres);
+	text-transform: uppercase;
+	color: var(--wp--preset--color--texte);
+	animation: eco-defile var(--wp--custom--duree-defilement) linear infinite;
+}
+
+/* Chaque mot et chaque séparateur (préparés par main.js) */
+.eco-defilement__mot,
+.eco-defilement__point {
+	margin-inline: var(--wp--preset--spacing--s);
+}
+
+.eco-defilement__point {
+	color: var(--wp--preset--color--texte);
+}
+
+@keyframes eco-defile {
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.eco-defilement p {
+		animation: none;
+	}
+}
+
+/* « ÉTAPE 1 » en orange, majuscules */
+.eco-etape {
+	margin-bottom: 0;
+	color: var(--wp--preset--color--principale);
+	font-weight: 700;
+	letter-spacing: var(--wp--custom--espacement-lettres);
+}
+
+/* Titre en majuscules (« COMMENT ÇA MARCHE ? ») */
+.eco-majuscules {
+	text-transform: uppercase;
+}
+
+/* Arguments « Pourquoi choisir Jouet&Vie ? » : alignés à gauche */
+.eco-argument {
+	text-align: left;
+}
+
+.eco-argument :is(h3, p) {
+	margin-block: 0;
+}
+
+.eco-argument + .eco-argument {
+	margin-top: var(--wp--preset--spacing--m);
+}
+
+/* Images des étapes : coins arrondis comme les cartes */
+.wp-block-column:has(.eco-etape) img {
+	border-radius: var(--wp--custom--radius);
+}
+
+/* Compteurs d'impact (« 124 jouets… ») */
+.eco-compteur__nombre {
+	margin-bottom: 0;
+	font-family: var(--wp--preset--font-family--titres);
+	font-size: var(--wp--preset--font-size--affichage);
+	font-weight: 900;
+	line-height: 1;
+	letter-spacing: var(--wp--custom--espacement-lettres);
+	font-variant-numeric: tabular-nums;
+}

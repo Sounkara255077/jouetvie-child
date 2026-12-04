@@ -1,0 +1,31 @@
+/* ==========================================================
+   Enchaînement des sections pleine largeur
+   WordPress ajoute un espace (block gap) entre deux blocs de la page.
+   Entre deux sections colorées pleine largeur, il laissait une bande
+   crème, et au-dessus du premier bloc, un espace sous le menu.
+   Les sections se touchent maintenant directement, y compris quand
+   elles sont rangées dans un groupe (composition insérée en bloc).
+   ========================================================== */
+
+.wp-block-post-content .alignfull,
+.entry-content .alignfull {
+	margin-block-start: 0;
+	margin-block-end: 0;
+}
+
+/* Premier bloc de la page collé sous l'en-tête */
+.wp-block-post-content > :first-child,
+.wp-block-post-content > :first-child > :first-child {
+	margin-block-start: 0;
+}
+
+/* Le contenu de la page commence juste sous l'en-tête */
+.wp-site-blocks > main,
+.wp-site-blocks > .wp-block-group:has(> .wp-block-post-content) {
+	margin-block-start: 0;
+}
+
+/* Sécurité : aucune section ne crée de défilement horizontal */
+.wp-site-blocks {
+	overflow-x: clip;
+}

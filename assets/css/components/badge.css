@@ -1,0 +1,11 @@
+/* Composant : eco-badge (petite étiquette « Économie circulaire & zéro déchet »)
+   Valeurs issues de theme.json */
+
+.eco-badge {
+	display: inline-block;
+	width: fit-content;
+	padding: var(--wp--preset--spacing--xs) var(--wp--preset--spacing--s);
+	border: calc(var(--wp--custom--bordure) / 2) solid currentColor;
+	border-radius: var(--wp--custom--radius);
+	line-height: 1.2;
+}

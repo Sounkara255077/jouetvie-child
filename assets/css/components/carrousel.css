@@ -1,0 +1,113 @@
+/* ==========================================================
+   Composant : eco-carrousel (« Comment ça marche ? »)
+   main.js transforme les colonnes des étapes en carrousel :
+   une étape à la fois, flèches et points en dessous.
+   Sans JavaScript, les 3 étapes restent affichées côte à côte.
+   ========================================================== */
+
+.eco-carrousel {
+	max-width: var(--wp--style--global--content-size, 720px);
+	margin-inline: auto;
+}
+
+.eco-carrousel__piste {
+	display: flex !important;
+	flex-wrap: nowrap !important;
+	gap: 0 !important;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scroll-behavior: smooth;
+	scrollbar-width: none;
+}
+
+.eco-carrousel__piste::-webkit-scrollbar {
+	display: none;
+}
+
+.eco-carrousel__piste > .wp-block-column {
+	flex: 0 0 100% !important;
+	scroll-snap-align: center;
+}
+
+.eco-carrousel__commandes {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--wp--preset--spacing--m);
+	margin-top: var(--wp--preset--spacing--m);
+}
+
+.eco-carrousel__fleche {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--wp--preset--spacing--l);
+	height: var(--wp--preset--spacing--l);
+	padding: 0;
+	border: 0;
+	border-radius: var(--wp--custom--arrondi-bouton);
+	background: transparent;
+	color: var(--wp--preset--color--texte);
+	font-size: var(--wp--preset--font-size--grande);
+	cursor: pointer;
+}
+
+.eco-carrousel__fleche:disabled {
+	opacity: 0.3;
+	cursor: default;
+}
+
+.eco-carrousel__points {
+	display: flex;
+	gap: var(--wp--preset--spacing--xs);
+}
+
+.eco-carrousel__point {
+	width: var(--wp--preset--spacing--xs);
+	height: var(--wp--preset--spacing--xs);
+	padding: 0;
+	border: 0;
+	border-radius: var(--wp--custom--arrondi-bouton);
+	background-color: var(--wp--preset--color--texte);
+	opacity: 0.25;
+	cursor: pointer;
+	transition: width var(--wp--custom--transition);
+}
+
+.eco-carrousel__point[aria-current="true"] {
+	width: var(--wp--preset--spacing--m);
+	background-color: var(--wp--preset--color--principale);
+	opacity: 1;
+}
+
+.eco-carrousel :is(.eco-carrousel__fleche, .eco-carrousel__point):focus-visible {
+	outline: var(--wp--custom--bordure) solid var(--wp--preset--color--texte);
+	outline-offset: calc(var(--wp--preset--spacing--xs) / 2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.eco-carrousel__piste {
+		scroll-behavior: auto;
+	}
+}
+
+/* Toutes les images du carrousel : même taille, pleine largeur, centrées */
+.eco-carrousel .wp-block-image {
+	width: 100% !important;
+	margin-inline: auto;
+}
+
+.eco-carrousel .wp-block-image img {
+	display: block;
+	width: 100% !important;
+	height: auto !important;
+	aspect-ratio: 16 / 9 !important;
+	object-fit: cover;
+	border-radius: var(--wp--custom--radius);
+}
+
+/* Textes des étapes un peu plus grands */
+.eco-carrousel .eco-etape,
+.eco-carrousel h3 {
+	font-size: var(--wp--preset--font-size--grande) !important;
+}

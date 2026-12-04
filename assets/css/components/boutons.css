@@ -1,0 +1,25 @@
+/* ==========================================================
+   Boutons : aucun contour, même réaction au survol pour tous
+   (y compris les boutons dont la couleur a été changée dans l'éditeur)
+   ========================================================== */
+
+.wp-element-button,
+.wp-block-button__link {
+	border: 0 !important;
+	transition: background-color var(--wp--custom--transition),
+		color var(--wp--custom--transition);
+}
+
+/* Survol : tous les boutons passent en bleu encre, texte crème */
+.wp-block-button__link:hover,
+.wp-element-button:hover {
+	background-color: var(--wp--preset--color--texte) !important;
+	color: var(--wp--preset--color--fond) !important;
+}
+
+/* Focus clavier visible */
+.wp-block-button__link:focus-visible,
+.wp-element-button:focus-visible {
+	outline: var(--wp--custom--bordure) solid var(--wp--preset--color--texte);
+	outline-offset: var(--wp--preset--spacing--xs);
+}

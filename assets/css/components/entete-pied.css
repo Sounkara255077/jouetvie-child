@@ -1,0 +1,147 @@
+/* ==========================================================
+   En-tête et pied de page (parties de modèle) — valeurs du socle
+   ========================================================== */
+
+/* Badge « Schaerbeek » à côté du logo : fond jaune */
+.eco-badge--quartier {
+	margin: 0;
+	padding: calc(var(--wp--preset--spacing--xs) / 4) calc(var(--wp--preset--spacing--xs) * 0.75);
+	/* Étiquette discrète : 75 % du token « petite » (≈ 10,5 px, encore lisible) */
+	font-size: calc(var(--wp--preset--font-size--petite) * 0.75);
+	line-height: 1;
+	border-color: var(--wp--preset--color--secondaire);
+	background-color: var(--wp--preset--color--secondaire);
+	color: var(--wp--preset--color--texte);
+	font-weight: 700;
+}
+
+/* Menu : liens sans soulignement, page active en pilule orange */
+.eco-menu {
+	font-size: var(--wp--preset--font-size--petite);
+}
+
+.eco-menu a {
+	text-decoration: none;
+	font-weight: 700;
+}
+
+.eco-menu .current-menu-item > a,
+.eco-menu .wp-block-navigation-item__content[aria-current="page"] {
+	padding: var(--wp--preset--spacing--xs) var(--wp--preset--spacing--s);
+	border-radius: var(--wp--custom--arrondi-bouton);
+	background-color: var(--wp--preset--color--principale);
+}
+
+/* Pas de cadre autour des liens du menu au clic */
+.eco-menu a:focus {
+	outline: none;
+}
+
+/* Focus clavier (touche Tab) : soulignement orange au lieu d'un cadre,
+   pour rester visible et accessible sans casser le design */
+.eco-menu a:focus-visible {
+	outline: none;
+	text-decoration: underline;
+	text-decoration-color: var(--wp--preset--color--principale);
+	text-decoration-thickness: var(--wp--custom--bordure);
+	text-underline-offset: var(--wp--preset--spacing--xs);
+}
+
+/* Pied de page */
+.eco-pied__titre {
+	font-weight: 700;
+}
+
+.eco-pied__liste {
+	list-style: none;
+	padding-left: 0;
+}
+
+/* Liens du pied de page plus rapprochés, comme sur la maquette */
+.eco-pied__liste li {
+	margin-block: calc(var(--wp--preset--spacing--xs) / 2);
+}
+
+.eco-pied .eco-pied__titre {
+	margin-bottom: var(--wp--preset--spacing--xs);
+}
+
+.eco-pied .wp-block-site-title a {
+	font-weight: 700;
+}
+
+.eco-pied a {
+	text-decoration: none;
+}
+
+.eco-pied a:hover {
+	text-decoration: underline;
+	text-decoration-color: var(--wp--preset--color--principale);
+}
+
+/* Icônes de raccourci (recherche, notifications, profil, panier) */
+.eco-icones {
+	display: flex;
+	align-items: center;
+	gap: var(--wp--preset--spacing--s);
+}
+
+.eco-icone {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--wp--preset--color--texte);
+}
+
+.eco-icone--profil {
+	padding: var(--wp--preset--spacing--xs);
+	border-radius: var(--wp--custom--arrondi-bouton);
+	background-color: var(--wp--preset--color--secondaire);
+}
+
+.eco-icone:hover {
+	color: var(--wp--preset--color--principale);
+}
+
+.eco-icone:focus-visible {
+	outline: var(--wp--custom--bordure) solid var(--wp--preset--color--texte);
+	outline-offset: var(--wp--preset--spacing--xs);
+	border-radius: var(--wp--custom--arrondi-bouton);
+}
+
+/* Titre du site un peu plus présent que le menu, comme sur la maquette */
+.eco-entete .wp-block-site-title {
+	font-weight: 700;
+}
+
+/* Logo + nom + badge : bloc compact (écrase l'espacement par défaut de l'éditeur) */
+.eco-entete .wp-block-group:has(> .wp-block-site-logo),
+.eco-pied .wp-block-group:has(> .wp-block-site-logo) {
+	gap: var(--wp--preset--spacing--xs);
+	align-items: center;
+}
+
+.eco-entete .wp-block-group:has(> .wp-block-site-title),
+.eco-pied .wp-block-group:has(> .wp-block-site-title) {
+	gap: calc(var(--wp--preset--spacing--xs) / 4);
+}
+
+/* Nom du site : interligne serré pour coller le badge juste en dessous */
+.eco-entete .wp-block-site-title,
+.eco-pied .wp-block-site-title {
+	line-height: 1.1;
+}
+
+.eco-entete .wp-block-site-title,
+.eco-entete .eco-badge--quartier,
+.eco-pied .wp-block-site-title,
+.eco-pied .eco-badge--quartier {
+	margin: 0;
+}
+
+/* La rangée pleine largeur de l'en-tête respecte la marge intérieure du groupe
+   (WordPress lui ajoute sinon des marges négatives qui la collent au bord) */
+.wp-block-group.eco-entete > .alignfull {
+	margin-left: 0;
+	margin-right: 0;
+}
