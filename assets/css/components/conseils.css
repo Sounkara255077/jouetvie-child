@@ -1,0 +1,105 @@
+/* ==========================================================
+   Composant : eco-conseils (cartes « Les bons réflexes » / « À éviter »)
+   Valeurs issues de theme.json
+   ========================================================== */
+
+.eco-conseils {
+	height: 100%;
+	border-radius: var(--wp--custom--radius);
+}
+
+.eco-conseils h3 {
+	margin-top: 0;
+}
+
+.eco-conseils__liste {
+	list-style: none;
+	margin: 0;
+	padding-left: 0;
+}
+
+.eco-conseils__liste li {
+	position: relative;
+	padding-left: calc(var(--wp--preset--spacing--l) - var(--wp--preset--spacing--xs));
+	margin-bottom: var(--wp--preset--spacing--s);
+}
+
+/* Pastille ronde : ✓ verte pour « bons réflexes », ✕ rouge pour « à éviter ».
+   La forme (✓ / ✕) porte le sens en plus de la couleur (accessibilité). */
+.eco-conseils__liste li::before {
+	position: absolute;
+	top: 0.1em;
+	left: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--wp--preset--spacing--m);
+	height: var(--wp--preset--spacing--m);
+	border-radius: var(--wp--custom--arrondi-bouton);
+	color: var(--wp--preset--color--fond);
+	font-size: var(--wp--preset--font-size--petite);
+	font-weight: 700;
+	line-height: 1;
+}
+
+.eco-conseils--oui .eco-conseils__liste li::before {
+	content: "✓";
+	background-color: var(--wp--preset--color--succes);
+}
+
+.eco-conseils--non .eco-conseils__liste li::before {
+	content: "✕";
+	background-color: var(--wp--preset--color--alerte);
+}
+
+/* Photo de la colonne gauche : coins arrondis, format 4:3 */
+.eco-bon-a-savoir__photo img {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: var(--wp--custom--radius);
+}
+
+/* ----------------------------------------------------------
+   Variante « image détourée » (ex. le vélo sans fond) :
+   ajouter la classe eco-detoure au bloc Image (Avancé).
+   Sur ordinateur, l'image déborde sur la première carte :
+   la roue et le guidon passent devant la carte.
+   ---------------------------------------------------------- */
+.eco-conseils {
+	position: relative;
+	z-index: 1;
+}
+
+.wp-block-image.eco-detoure img {
+	aspect-ratio: auto;
+	object-fit: contain;
+	border-radius: 0;
+}
+
+@media (min-width: 782px) {
+	/* La colonne de gauche pousse l'image tout en bas */
+	.wp-block-column:has(> .eco-detoure) {
+		display: flex;
+		flex-direction: column;
+	}
+
+	/* Vélo plus grand, posé sur le bas de la section,
+	   et qui passe en partie DERRIÈRE la première carte */
+	.wp-block-image.eco-detoure {
+		position: relative;
+		z-index: 0;
+		width: 135%;
+		max-width: none;
+		margin-top: auto;
+		margin-right: -35%;
+		margin-bottom: calc(var(--wp--preset--spacing--xl) * -1);
+		pointer-events: none;
+	}
+
+	.wp-block-image.eco-detoure img {
+		display: block;
+		width: 100% !important;
+		height: auto !important;
+	}
+}

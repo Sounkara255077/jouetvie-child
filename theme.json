@@ -43,7 +43,12 @@
 		"custom": {
 			"bordure": "2px",
 			"radius": "1rem",
-			"transition": "0.2s ease"
+			"transition": "0.2s ease",
+			"graisse-legere": "300",
+			"espacement-lettres": "0.05em",
+			"opacite-voile": "0.8",
+			"arrondi-bouton": "999px",
+			"duree-defilement": "30s"
 		},
 		"layout": {
 			"contentSize": "720px",
@@ -71,12 +76,19 @@
 					"name": "L",
 					"size": "3rem",
 					"slug": "l"
+				},
+				{
+					"name": "XL",
+					"size": "clamp(3rem, 8vw, 6rem)",
+					"slug": "xl"
 				}
 			],
 			"units": [
 				"px",
 				"rem",
-				"%"
+				"%",
+				"vh",
+				"vw"
 			]
 		},
 		"typography": {
@@ -85,12 +97,12 @@
 			"fluid": true,
 			"fontFamilies": [
 				{
-					"fontFamily": "\"Obviously\", \"Arial Black\", sans-serif",
+					"fontFamily": "obviously, \"Arial Black\", sans-serif",
 					"name": "Titres",
 					"slug": "titres"
 				},
 				{
-					"fontFamily": "\"Proxima Soft\", \"Nunito\", Arial, sans-serif",
+					"fontFamily": "proxima-soft, \"Nunito\", Arial, sans-serif",
 					"name": "Texte",
 					"slug": "texte"
 				}
@@ -125,6 +137,15 @@
 					"name": "Très grande",
 					"size": "3rem",
 					"slug": "tres-grande"
+				},
+				{
+					"fluid": {
+						"max": "3.5rem",
+						"min": "1.5rem"
+					},
+					"name": "Affichage",
+					"size": "3.5rem",
+					"slug": "affichage"
 				}
 			]
 		}
@@ -142,22 +163,23 @@
 					}
 				},
 				"border": {
-					"color": "var(--wp--preset--color--texte)",
-					"radius": "var(--wp--custom--radius)",
-					"style": "solid",
-					"width": "var(--wp--custom--bordure)"
+					"radius": "var(--wp--custom--arrondi-bouton)",
+					"width": "0",
+					"style": "none"
 				},
 				"color": {
 					"background": "var(--wp--preset--color--principale)",
 					"text": "var(--wp--preset--color--texte)"
 				},
 				"typography": {
-					"fontFamily": "var(--wp--preset--font-family--titres)",
-					"fontSize": "var(--wp--preset--font-size--normale)"
+					"fontFamily": "var(--wp--preset--font-family--texte)",
+					"fontWeight": "700",
+					"fontSize": "var(--wp--preset--font-size--petite)"
 				}
 			},
 			"h1": {
 				"typography": {
+					"letterSpacing": "var(--wp--custom--espacement-lettres)",
 					"fontSize": "var(--wp--preset--font-size--tres-grande)"
 				}
 			},
@@ -205,7 +227,16 @@
 		"typography": {
 			"fontFamily": "var(--wp--preset--font-family--texte)",
 			"fontSize": "var(--wp--preset--font-size--normale)",
+			"fontWeight": "400",
+			"letterSpacing": "0",
 			"lineHeight": "1.6"
+		},
+		"blocks": {
+			"core/buttons": {
+				"spacing": {
+					"blockGap": "var(--wp--preset--spacing--m)"
+				}
+			}
 		}
 	}
 }

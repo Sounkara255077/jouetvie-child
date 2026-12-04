@@ -1,0 +1,17 @@
+/* Composant : eco-lien-action (lien « Voir les dons près de chez moi → »)
+   Valeurs issues de theme.json */
+
+.eco-lien-action a {
+	color: var(--wp--preset--color--principale);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.eco-lien-action a:hover {
+	text-decoration: underline;
+}
+
+.eco-lien-action a:focus-visible {
+	outline: var(--wp--custom--bordure) solid var(--wp--preset--color--texte);
+	outline-offset: var(--wp--preset--spacing--xs);
+}

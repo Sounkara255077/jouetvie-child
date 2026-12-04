@@ -17,7 +17,7 @@
 	display: block;
 	width: 100%;
 	height: auto;
-	aspect-ratio: 4 / 3;
+	aspect-ratio: 1 / 1;
 	object-fit: cover;
 	border-radius: var(--wp--custom--radius);
 	transition: box-shadow var(--wp--custom--transition);
@@ -26,8 +26,10 @@
 /* Titre en majuscules */
 :is(.eco-card, .is-style-eco-card) :is(h2, h3) {
 	margin: 0;
-	font-family: var(--wp--preset--font-family--titres);
+	font-family: var(--wp--preset--font-family--texte);
+	font-weight: 700;
 	font-size: var(--wp--preset--font-size--petite);
+	letter-spacing: var(--wp--custom--espacement-lettres);
 	text-transform: uppercase;
 }
 
@@ -42,24 +44,23 @@
 	font-size: var(--wp--preset--font-size--petite);
 }
 
-/* Survol : la carte monte, la photo prend une ombre orange */
+/* Survol : la carte se soulève simplement (pas de couleur ajoutée) */
 :is(.eco-card, .is-style-eco-card):hover {
 	transform: translateY(calc(var(--wp--preset--spacing--xs) * -1));
 }
 
-:is(.eco-card, .is-style-eco-card):hover img {
-	box-shadow: var(--wp--preset--spacing--xs) var(--wp--preset--spacing--xs) 0
-		var(--wp--preset--color--principale);
-}
 
 :is(.eco-card, .is-style-eco-card):hover :is(h2, h3) a {
 	text-decoration: underline;
+	text-decoration-color: var(--wp--preset--color--principale);
+	text-decoration-thickness: var(--wp--custom--bordure);
+	text-underline-offset: var(--wp--preset--spacing--xs);
 }
 
-/* Focus clavier visible */
+/* Focus clavier visible : contour discret couleur texte + la carte se soulève */
 :is(.eco-card, .is-style-eco-card) a:focus-visible,
 :is(.eco-card, .is-style-eco-card) .wp-element-button:focus-visible {
-	outline: var(--wp--custom--bordure) solid var(--wp--preset--color--principale);
+	outline: var(--wp--custom--bordure) solid var(--wp--preset--color--texte);
 	outline-offset: var(--wp--preset--spacing--xs);
 }
 
@@ -67,10 +68,6 @@
 	transform: translateY(calc(var(--wp--preset--spacing--xs) * -1));
 }
 
-:is(.eco-card, .is-style-eco-card):has(:focus-visible) img {
-	box-shadow: var(--wp--preset--spacing--xs) var(--wp--preset--spacing--xs) 0
-		var(--wp--preset--color--principale);
-}
 
 /* Respect des préférences d'animation réduite */
 @media (prefers-reduced-motion: reduce) {
@@ -81,5 +78,12 @@
 	:is(.eco-card, .is-style-eco-card):hover,
 	:is(.eco-card, .is-style-eco-card):has(:focus-visible) {
 		transform: none;
+	}
+}
+/* Mobile et tablette (sous 782 px, le seuil de WordPress) :
+   la grille de cartes passe sur 2 colonnes, comme sur la maquette mobile */
+@media (max-width: 781px) {
+	.wp-block-group:has(> :is(.eco-card, .is-style-eco-card)) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }

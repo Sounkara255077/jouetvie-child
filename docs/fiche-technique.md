@@ -227,3 +227,13 @@ Répond aux questions fréquentes (« Comment réserver ? », « Que faire si je
 3. Les pages Accueil et Chercher sont montées dans Gutenberg ; l'en-tête et le pied de page sont des parties de modèle, et la grille de cartes est une composition réutilisable, enregistrées dans le thème avec Create Block Theme.
 4. Nous avons choisi les blocs natifs plutôt que Bootstrap : moins de code chargé, aucun conflit avec les styles de WordPress, et une mise en page éditable directement dans l'éditeur.
 5. Facilité pour le client : il modifie textes, images et cartes dans Gutenberg (niveau 1) et peut ajuster couleurs et typographie dans Styles (niveau 2), tandis que theme.json (niveau 3) et le CSS (niveau 4) restent réservés aux développeuses.
+
+---
+
+## 10. Justification des choix de personnalisation (atelier DFEF #3)
+
+1. **theme.json (socle)** : couleurs, polices (Obviously et Proxima Soft via un projet Web Adobe Fonts), 5 tailles de texte, 5 espacements, arrondis et boutons sont déclarés une seule fois, nommés par leur rôle (fond, texte, principale…). Gutenberg les propose ensuite dans chaque bloc : aucune valeur n'est choisie « à la main ».
+2. **CSS du thème enfant (`assets/css/components/`)** : uniquement ce que theme.json et Gutenberg ne savent pas faire (survol et focus clavier des cartes `eco-card`, voile du bandeau, bandeau défilant, carrousel), avec des variables du socle, sans valeur en dur. `main.js` ajoute les comportements (défilement, carrousel accessible au clavier).
+3. **Gutenberg (blocs natifs)** : les pages Accueil et Recherche sont construites avec des blocs et des compositions réutilisables (« Section catégories », « Section don », « Bon à savoir », « Accueil : structure complète ») ; l'en-tête et le pied de page sont des parties de modèle, communes à tout le site.
+4. **Facilités pour le client** : il modifie textes, images et sections dans l'éditeur, insère une composition en un clic ou applique le style « Carte éco », sans toucher au code ; le design reste cohérent parce que tout vient du socle.
+5. **Blocs natifs plutôt que Bootstrap** : Gutenberg gère déjà la grille, les colonnes et le responsive ; Bootstrap aurait alourdi le site et créé deux systèmes de mise en page concurrents. `functions.php` est celui du prof, avec seulement un bloc ajouté pour charger les polices Adobe (licence : les fichiers ne peuvent pas être hébergés dans le thème).

@@ -7,6 +7,7 @@
 	border-radius: 0;
 	padding: 0 0 var(--wp--preset--spacing--xs);
 	align-items: center;
+	gap: var(--wp--preset--spacing--m);
 }
 
 .eco-hero .wp-block-search__input {
@@ -15,16 +16,26 @@
 	padding: 0;
 	color: var(--wp--preset--color--fond);
 	font-family: var(--wp--preset--font-family--texte);
-	font-size: var(--wp--preset--font-size--tres-grande);
+	font-size: var(--wp--preset--font-size--affichage);
+	font-weight: var(--wp--custom--graisse-legere);
+	line-height: 1.2;
 }
 
 .eco-hero .wp-block-search__input::placeholder {
 	color: var(--wp--preset--color--fond);
 }
 
+/* Focus clavier : au lieu d'un cadre, le trait sous le champ devient orange
+   et s'épaissit (indicateur visible, plus discret que le contour) */
+.eco-hero .wp-block-search__input:focus,
 .eco-hero .wp-block-search__input:focus-visible {
-	outline: var(--wp--custom--bordure) solid var(--wp--preset--color--principale);
-	outline-offset: var(--wp--preset--spacing--xs);
+	outline: none;
+	box-shadow: none;
+}
+
+.eco-hero .wp-block-search__inside-wrapper:has(.wp-block-search__input:focus-visible) {
+	border-bottom-color: var(--wp--preset--color--principale);
+	border-bottom-width: calc(var(--wp--custom--bordure) * 2);
 }
 
 .eco-hero .wp-block-search__button {
@@ -41,4 +52,63 @@
 .eco-hero a:focus-visible {
 	color: var(--wp--preset--color--secondaire);
 	text-decoration: underline;
+}
+/* Recherches populaires : liste sans puces, centrée */
+.eco-hero ul {
+	list-style: none;
+	text-align: center;
+	padding-left: 0;
+	margin-left: 0;
+}
+
+/* Mots de la liste rapprochés, comme sur la maquette */
+.eco-hero ul li {
+	margin-block: 0;
+	line-height: 1.4;
+}
+
+/* Photo d'arrière-plan : un voile couleur « texte » (encre) passe par-dessus
+   la photo pour garder le texte lisible (contraste). La photo se règle dans
+   Groupe > Styles > Arrière-plan > Image. */
+.eco-hero {
+	position: relative;
+	isolation: isolate;
+	/* Le contenu reste centré verticalement quelle que soit la hauteur du bandeau */
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+.eco-hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-color: var(--wp--preset--color--texte);
+	opacity: var(--wp--custom--opacite-voile);
+}
+
+/* Mobile (sous 600 px) : pas de photo, fond encre uni comme sur la maquette
+   mobile. La photo n'est alors pas téléchargée, la page est plus légère. */
+@media (max-width: 599px) {
+	.eco-hero {
+		background-image: none !important;
+	}
+}
+
+/* La barre de recherche ne déborde jamais de l'écran (mobile) */
+.eco-hero .wp-block-search,
+.eco-hero .wp-block-search__inside-wrapper {
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+.eco-hero .wp-block-search__input {
+	flex: 1 1 auto;
+	min-width: 0;
+	width: 100%;
+}
+
+.eco-hero .wp-block-search__button {
+	flex: 0 0 auto;
 }

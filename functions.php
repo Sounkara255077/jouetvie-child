@@ -1024,3 +1024,23 @@ function eco_masquer_styles_parent( $reponse, $gestionnaire, $requete ) {
 	return $reponse;
 }
 add_filter( 'rest_request_after_callbacks', 'eco_masquer_styles_parent', 10, 3 );
+
+
+/* ===========================================================================
+ * Jouet&Vie · Polices de la charte (Adobe Fonts)
+ * ===========================================================================
+ * Obviously (titres) et Proxima Soft (texte) sont des polices sous licence
+ * Adobe Fonts : on ne peut pas héberger leurs fichiers dans le thème.
+ * On charge donc le projet Web « Jouet&Vie » d'Adobe. Les noms « obviously »
+ * et « proxima-soft » sont utilisés dans theme.json (fontFamilies).
+ * Le hook enqueue_block_assets charge la feuille sur le site ET dans l'éditeur. */
+
+function jouetvie_charger_polices() {
+	wp_enqueue_style(
+		'jouetvie-polices-adobe',
+		'https://use.typekit.net/ori2qju.css',
+		array(),
+		null
+	);
+}
+add_action( 'enqueue_block_assets', 'jouetvie_charger_polices' );
