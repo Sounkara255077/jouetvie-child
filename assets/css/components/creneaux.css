@@ -1,0 +1,397 @@
+/* Composant : page « Réserve ton créneau »
+   - jv-banniere : la bannière du haut
+   - jv-etapes : les étapes Panier / Créneau / Confirmation
+   - jv-creneau : les cartes de créneaux (jv-date, jv-heure)
+   - jv-recap : la carte récapitulative
+   - jv-contact : le lien « Aucun ne convient ? »
+   Valeurs issues de theme.json */
+
+
+/* ===== Bannière ===== */
+
+/* Tout aligné à gauche, sur la même largeur que les cartes */
+.jv-banniere {
+	align-items: flex-start !important;
+	text-align: left;
+}
+
+.jv-banniere.jv-banniere > * {
+	align-self: stretch;
+	width: 100%;
+	max-width: var(--wp--style--global--wide-size) !important;
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+
+/* Titre à gauche, sous-titre rapproché */
+.jv-banniere h1 {
+	margin-bottom: 0 !important;
+	font-size: clamp(2rem, 4vw, 2.75rem) !important; /* un peu plus petit que XL */
+	text-align: left !important;
+}
+
+.jv-banniere h1 + p {
+	margin-top: var(--wp--preset--spacing--xs) !important;
+}
+
+
+/* ===== Étapes : Panier / Créneau / Confirmation ===== */
+
+ol.jv-etapes {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-start !important;
+	gap: var(--wp--preset--spacing--xs);
+	margin: var(--wp--preset--spacing--s) 0 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: etape;
+}
+
+ol.jv-etapes li {
+	counter-increment: etape;
+	display: inline-flex;
+	align-items: center;
+	margin: 0;
+	padding: 0.25rem 0.75rem;
+	border-radius: var(--wp--custom--arrondi-bouton);
+	background: var(--wp--preset--color--fond);
+	color: var(--wp--preset--color--texte);
+	font-size: var(--wp--preset--font-size--petite);
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+/* Le numéro est ajouté ici : on ne l'écrit pas dans l'éditeur */
+ol.jv-etapes li::before {
+	content: counter(etape) ".\00a0";
+}
+
+ol.jv-etapes .jv-etape--fait {
+	background: color-mix(in srgb, var(--wp--preset--color--succes) 25%, white);
+}
+
+ol.jv-etapes .jv-etape--fait::before {
+	content: "✓\00a0" counter(etape) ".\00a0";
+}
+
+ol.jv-etapes .jv-etape--encours {
+	background: var(--wp--preset--color--principale);
+	color: #fff;
+}
+
+
+/* ===== Cartes de créneaux ===== */
+
+.jv-creneau {
+	position: relative;
+	flex-wrap: nowrap !important;
+	align-items: center !important;
+	gap: 0.875rem !important;
+	padding: 0.625rem 3rem 0.625rem 0.625rem;
+	background: #fff;
+	border: 1px solid color-mix(in srgb, var(--wp--preset--color--texte) 12%, transparent);
+	border-radius: var(--wp--custom--radius);
+	transition: border-color var(--wp--custom--transition);
+}
+
+/* Le petit rond à droite de chaque carte */
+.jv-creneau::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	right: 0.875rem;
+	width: 1.125rem;
+	height: 1.125rem;
+	border: 1.5px solid color-mix(in srgb, var(--wp--preset--color--texte) 25%, transparent);
+	border-radius: 50%;
+	transform: translateY(-50%);
+}
+
+/* La carte choisie : fond orange clair, contour orange et coche */
+.jv-creneau--choisi {
+	background: color-mix(in srgb, var(--wp--preset--color--principale) 10%, white);
+	border-color: var(--wp--preset--color--principale);
+}
+
+.jv-creneau--choisi::after {
+	content: "✓";
+	display: grid;
+	place-items: center;
+	background: var(--wp--preset--color--principale);
+	border-color: var(--wp--preset--color--principale);
+	color: #fff;
+	font-size: 0.75rem;
+	font-weight: 700;
+}
+
+
+/* ===== La date : SAM. / 24 / oct. ===== */
+
+.jv-date {
+	gap: 0 !important;
+	min-width: 3.25rem;
+	padding: 0.375rem 0.625rem;
+	background: var(--wp--preset--color--secondaire); /* jaune de la charte */
+	border-radius: 12px;
+	text-align: center;
+}
+
+.jv-creneau--choisi .jv-date {
+	background: #fff;
+	border: 1px solid color-mix(in srgb, var(--wp--preset--color--principale) 30%, white);
+}
+
+.jv-date p {
+	margin: 0 !important;
+	color: var(--wp--preset--color--texte);
+	line-height: 1.15;
+}
+
+.jv-date p:first-child {
+	font-size: 0.6875rem;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
+.jv-date p:nth-child(2) {
+	font-family: var(--wp--preset--font-family--titres);
+	font-size: 1.375rem;
+	font-weight: 800;
+}
+
+.jv-date p:last-child {
+	font-size: 0.6875rem;
+	font-weight: 500;
+	text-transform: none;
+}
+
+
+/* ===== L'heure, avec l'horloge ajoutée en CSS ===== */
+
+.jv-heure {
+	display: inline-flex;
+	align-items: center;
+	flex-shrink: 0;
+	gap: 0.375rem;
+	margin: 0 !important;
+	color: var(--wp--preset--color--texte);
+	font-weight: 600;
+	white-space: nowrap; /* garde « 14 h 00 » sur une seule ligne */
+}
+
+.jv-heure::before {
+	content: "";
+	flex-shrink: 0;
+	width: 0.875rem;
+	height: 0.875rem;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F1640' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+
+/* ===== Grille des créneaux ===== */
+
+/* Toujours 2 cartes par ligne, 1 sur mobile */
+.is-layout-grid:has(> .jv-creneau) {
+	grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+@media (max-width: 599px) {
+	.is-layout-grid:has(> .jv-creneau) {
+		grid-template-columns: 1fr !important;
+	}
+}
+
+
+/* ===== Carte récapitulative (colonne de droite) ===== */
+
+.jv-recap {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	padding: 1rem !important;
+	background: #fff;
+	border: 1px solid color-mix(in srgb, var(--wp--preset--color--texte) 12%, transparent);
+	border-radius: var(--wp--custom--radius);
+}
+
+.jv-recap > * {
+	margin: 0 !important;
+	max-width: none !important;
+}
+
+/* Photo arrondie, même format sur tous les écrans */
+.jv-recap .wp-block-image {
+	margin-bottom: 0.5rem !important;
+}
+
+.jv-recap .wp-block-image img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: calc(var(--wp--custom--radius) * 0.75) !important;
+}
+
+/* Étiquette « Don » */
+.jv-recap .jv-badge {
+	width: fit-content;
+	padding: 0.125rem 0.625rem;
+	border-radius: var(--wp--custom--arrondi-bouton);
+	background: var(--wp--preset--color--secondaire);
+	color: var(--wp--preset--color--texte);
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: var(--wp--custom--espacement-lettres);
+}
+
+/* Nom du jouet */
+.jv-recap :is(h2, h3) {
+	font-family: var(--wp--preset--font-family--titres);
+	font-size: 1.125rem !important;
+	line-height: 1.2;
+}
+
+.jv-recap p {
+	font-size: var(--wp--preset--font-size--petite);
+	line-height: 1.4;
+}
+
+/* Trait de séparation discret */
+.jv-recap .wp-block-separator {
+	width: 100%;
+	margin-block: 0.5rem !important;
+	border: 0;
+	border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--texte) 12%, transparent);
+	opacity: 1;
+}
+
+/* « Lieu de retrait » en petites capitales, puis le lieu en gras */
+.jv-recap .jv-etiquette {
+	color: color-mix(in srgb, var(--wp--preset--color--texte) 65%, transparent);
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: var(--wp--custom--espacement-lettres);
+}
+
+.jv-recap .jv-etiquette + p {
+	font-weight: 700;
+}
+
+/* Petite note grise */
+.jv-recap .jv-note {
+	color: color-mix(in srgb, var(--wp--preset--color--texte) 65%, transparent);
+	font-size: 0.75rem;
+}
+
+/* Rappel du créneau choisi (seule la date est en gras : Ctrl + B dans l'éditeur) */
+.jv-recap .jv-recap-creneau {
+	width: fit-content !important;
+	margin-top: 0.5rem !important;
+	padding: 0.625rem 0.875rem;
+	border-radius: 12px;
+	background: color-mix(in srgb, var(--wp--preset--color--secondaire) 18%, var(--wp--preset--color--fond));
+	font-weight: 400;
+}
+
+/* Bouton orange, aussi large que son texte */
+.jv-recap .wp-block-buttons {
+	margin-top: 0.5rem !important;
+}
+
+.jv-recap .wp-block-button {
+	width: auto !important;
+}
+
+.jv-recap .wp-block-button__link {
+	display: inline-block !important;
+	width: auto !important;
+	padding: 0.625rem 1.5rem !important;
+	background: var(--wp--preset--color--principale);
+	color: #fff;
+	border-radius: var(--wp--custom--arrondi-bouton);
+	text-align: center;
+}
+
+/* Photo ronde de la personne qui donne */
+.jv-recap .jv-avatar,
+.jv-recap .jv-avatar img {
+	width: 1.75rem !important;
+	height: 1.75rem !important;
+	margin: 0 !important;
+	border-radius: 50% !important;
+	object-fit: cover;
+	aspect-ratio: 1 / 1;
+	flex-shrink: 0;
+}
+
+/* Lieu de retrait : icône de repère + étiquette « Lieu public » */
+.jv-recap .jv-lieu {
+	position: relative;
+	min-height: 2rem;
+	padding-left: 2.5rem !important;
+}
+
+.jv-recap .jv-lieu > * {
+	margin: 0 !important;
+}
+
+.jv-recap .jv-lieu::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 2rem;
+	height: 2rem;
+	border-radius: 50%;
+	background: color-mix(in srgb, var(--wp--preset--color--principale) 12%, white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF6B2C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E") no-repeat center / 1rem;
+}
+
+/* « Place Colignon » en gras, avec l'étiquette à côté */
+.jv-recap .jv-lieu > .wp-block-group {
+	align-items: center;
+	gap: 0.5rem !important;
+}
+
+.jv-recap .jv-lieu > .wp-block-group p:first-child {
+	font-weight: 700;
+}
+
+/* Étiquette verte « Lieu public » */
+.jv-recap .jv-badge-vert {
+	padding: 0.125rem 0.5rem;
+	border-radius: var(--wp--custom--arrondi-bouton);
+	background: color-mix(in srgb, var(--wp--preset--color--succes) 20%, white);
+	color: color-mix(in srgb, var(--wp--preset--color--succes) 70%, black);
+	font-size: 0.6875rem;
+	font-weight: 700;
+	line-height: 1.4;
+	white-space: nowrap;
+}
+
+
+/* ===== Lien « Aucun ne convient ? » avec une icône d'enveloppe ===== */
+
+.jv-contact {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: var(--wp--preset--spacing--s) !important;
+	font-size: var(--wp--preset--font-size--petite);
+}
+
+.jv-contact::before {
+	content: "";
+	flex-shrink: 0;
+	width: 1rem;
+	height: 1rem;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF6B2C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.jv-contact a {
+	color: var(--wp--preset--color--principale);
+	font-weight: 600;
+}

@@ -1,0 +1,35 @@
+/* Fiche jouet, Panier, Confirmation */
+.eco-h { font-family: var(--wp--preset--font-family--titres); font-size: 1.25rem !important; }
+.eco-titre-banniere { color: var(--wp--preset--color--fond) !important; }
+.eco-fiche { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; max-width: 1200px; margin: 3rem auto; align-items: start; }
+.eco-fiche > * { margin: 0; min-width: 0; }
+.eco-photo-jouet img, .eco-recap-photo img { width: 100%; aspect-ratio: 5/3; object-fit: cover; border-radius: 16px; }
+.eco-miniatures, .eco-etiquettes, .eco-etapier { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.eco-miniatures figure { width: 100px; margin: 0; }
+.eco-miniatures img { aspect-ratio: 4/3; object-fit: cover; border-radius: 10px; }
+.eco-carte { background: #fff; border-radius: 16px; padding: 2rem; }
+.eco-etiquettes p, .eco-recap { background: var(--wp--preset--color--fond); border-radius: 12px; }
+.eco-etiquettes p { margin: 0; padding: 0.4rem 1rem; }
+.eco-don-badge, .eco-lieu, .eco-attente, .eco-actif { display: inline-block; padding: 0.2rem 0.8rem; border-radius: 99px; background: var(--wp--preset--color--secondaire); font-size: 0.85rem; }
+.eco-lieu { background: #a8d8c0; }
+.eco-attente { background: #e8e2da; font-weight: 700; }
+.eco-sep { border-top: 1px solid #ddd; padding-top: 1rem; }
+.eco-jaune .wp-block-button__link { background: var(--wp--preset--color--secondaire); color: var(--wp--preset--color--texte); }
+.eco-parcours { max-width: 1050px; margin: 3rem auto; }
+.eco-ligne { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
+.eco-vignette { width: 320px; max-width: 100%; margin: 0; }
+.eco-vignette img { aspect-ratio: 16/9; object-fit: cover; border-radius: 16px; }
+.eco-delai { color: var(--wp--preset--color--principale); font-weight: 700; }
+.eco-etapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; padding: 1rem; margin-block: 1.5rem; border-radius: 16px; background: var(--wp--preset--color--secondaire); }
+.eco-etapes > * { margin: 0; }
+.eco-etape { background: var(--wp--preset--color--fond); border-radius: 14px; padding: 1.25rem; }
+.eco-etape h3 span { display: inline-block; width: 2rem; line-height: 2rem; text-align: center; border-radius: 50%; background: var(--wp--preset--color--secondaire); }
+.eco-etapier { justify-content: center; padding: 1rem; font-weight: 700; }
+.eco-etapier p { margin: 0; }
+.eco-confirmation { max-width: 640px; margin: -2rem auto 3rem !important; position: relative; z-index: 1; text-align: center; }
+.eco-confirmation .wp-block-buttons { justify-content: center; }
+.eco-recap { padding: 1.5rem; text-align: left; }
+@media (max-width: 800px) {
+	.eco-fiche, .eco-etapes { grid-template-columns: 1fr; gap: 1.5rem; }
+	.eco-fiche { margin-inline: 1rem; }
+}
