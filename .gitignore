@@ -22,3 +22,5 @@ wp-config.php
 # Bases de données et archives
 *.sql
 *.zip
+# Données personnelles
+docs/questionnaire-sounkara.txt
